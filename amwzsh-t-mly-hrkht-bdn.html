@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>آموزش تعاملی حرکت بدن — درس ۵ علوم پنجم</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" />
+<style>
+  :root{
+    --bg:#FFF8EC;
+    --ink:#22304A;
+    --muted:#5A6B8C;
+    --card:#FFFFFF;
+    --teal:#0E9594;
+    --teal-dark:#0B7372;
+    --coral:#FF6B57;
+    --coral-dark:#E04A38;
+    --sun:#FFB703;
+    --sun-soft:#FFF1C9;
+    --sky:#3A86FF;
+    --sky-soft:#E3EEFF;
+    --pink:#FF7BAC;
+    --pink-soft:#FFE7F1;
+    --green:#2FBF71;
+    --green-soft:#E2F8EC;
+    --violet:#7B61C9;
+    --violet-soft:#ECE7FB;
+    --radius:22px;
+    --shadow:0 6px 0 rgba(34,48,74,.08), 0 14px 28px rgba(34,48,74,.10);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Vazirmatn",Tahoma,system-ui,sans-serif;
+    line-height:1.9;font-size:17px;
+  }
+  button{font-family:inherit;cursor:pointer;min-height:44px}
+  img,svg{max-width:100%}
+
+  /* ---------- ناوبری چسبان ---------- */
+  .topnav{
+    position:sticky;top:0;z-index:50;background:rgba(255,248,236,.94);
+    backdrop-filter:blur(8px);border-bottom:3px solid #FFE3A3;
+  }
+  .topnav-inner{
+    max-width:860px;margin:0 auto;padding:8px 10px;display:flex;gap:8px;
+    overflow-x:auto;scrollbar-width:none;
+  }
+  .topnav-inner::-webkit-scrollbar{display:none}
+  .topnav a{
+    flex:0 0 auto;text-decoration:none;color:var(--ink);font-weight:800;font-size:15px;
+    background:#fff;border:2px solid #F0E3C8;border-radius:999px;padding:8px 14px;
+    min-height:40px;display:inline-flex;align-items:center;gap:6px;
+  }
+  .topnav a:active{transform:scale(.96)}
+
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px 64px}
+
+  /* ---------- سربرگ ---------- */
+  .hero{
+    margin:18px 0 8px;background:linear-gradient(160deg,#0E9594,#0B7372);
+    border-radius:28px;color:#fff;padding:26px 22px 22px;position:relative;overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .hero::after{
+    content:"";position:absolute;width:220px;height:220px;border-radius:50%;
+    background:rgba(255,183,3,.35);left:-70px;top:-90px;
+  }
+  .hero::before{
+    content:"";position:absolute;width:150px;height:150px;border-radius:50%;
+    background:rgba(255,255,255,.14);left:90px;bottom:-80px;
+  }
+  .hero .tag{
+    display:inline-block;background:var(--sun);color:#5b4300;font-weight:900;font-size:14px;
+    border-radius:999px;padding:3px 14px;position:relative;z-index:1;
+  }
+  .hero h1{font-size:34px;line-height:1.35;margin:12px 0 6px;font-weight:900;position:relative;z-index:1}
+  .hero p{margin:0;font-size:17px;color:#E6FFFB;position:relative;z-index:1;max-width:34em}
+  .hero .bones{font-size:44px;position:absolute;left:18px;bottom:8px;z-index:1;opacity:.95}
+  @media(max-width:480px){.hero h1{font-size:28px}.hero .bones{display:none}}
+
+  .howto{
+    display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px;
+  }
+  .howto span{
+    background:#fff;border:2px dashed #F2C14E;border-radius:14px;padding:8px 14px;
+    font-weight:700;font-size:15px;
+  }
+
+  /* ---------- بخش‌ها ---------- */
+  section{margin-top:38px;scroll-margin-top:76px}
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .sec-num{
+    width:48px;height:48px;flex:0 0 48px;border-radius:16px;display:grid;place-items:center;
+    font-size:24px;color:#fff;font-weight:900;box-shadow:var(--shadow);
+  }
+  .sec-head h2{font-size:26px;margin:0;font-weight:900;line-height:1.4}
+  .sec-sub{color:var(--muted);margin:2px 0 16px;font-size:16px}
+
+  .card{
+    background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:20px;margin-bottom:16px;border:2px solid #F6ECD4;
+  }
+  .card h3{margin:0 0 8px;font-size:20px;font-weight:900}
+  .card p{margin:0 0 10px}
+  .card p:last-child{margin-bottom:0}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:620px){.grid2{grid-template-columns:1fr}}
+
+  .chip{
+    display:inline-block;border-radius:999px;padding:2px 12px;font-weight:800;font-size:14px;margin-bottom:8px;
+  }
+  .examples{list-style:none;margin:10px 0 0;padding:0}
+  .examples li{
+    background:#FAFAF7;border:2px solid #EFE7D2;border-radius:14px;padding:8px 14px;margin-bottom:8px;font-weight:700;
+  }
+  .examples li small{display:block;font-weight:400;color:var(--muted)}
+
+  .tip{
+    border-radius:var(--radius);padding:18px 20px;margin-bottom:16px;border:2px solid;
+  }
+  .tip h3{margin:0 0 6px;font-size:19px;font-weight:900}
+  .tip p{margin:0}
+  .tip-sun{background:var(--sun-soft);border-color:#F2C14E}
+  .tip-green{background:var(--green-soft);border-color:#8FE3B6}
+  .tip-sky{background:var(--sky-soft);border-color:#A9C8FF}
+  .tip-pink{background:var(--pink-soft);border-color:#FFB9D2}
+
+  /* ---------- مدل دست ---------- */
+  .stage{
+    background:linear-gradient(180deg,#EAF6FF,#FFF6DE);border:2px solid #DCEBF7;
+    border-radius:20px;padding:18px 10px 8px;text-align:center;overflow:hidden;
+  }
+  .arm-box{position:relative;width:320px;max-width:100%;height:230px;margin:0 auto}
+  .upper-arm{
+    position:absolute;right:22px;top:96px;width:130px;height:38px;border-radius:20px;
+    background:#FFD9A0;border:3px solid #E8A84C;
+  }
+  .elbow{
+    position:absolute;right:140px;top:92px;width:46px;height:46px;border-radius:50%;
+    background:#fff;border:3px solid var(--ink);z-index:3;display:grid;place-items:center;font-size:11px;font-weight:900;
+  }
+  .forearm-wrap{
+    position:absolute;right:158px;top:104px;width:140px;height:26px;
+    transform-origin:6px 50%;transition:transform .8s cubic-bezier(.34,1.4,.5,1);
+  }
+  .forearm{
+    position:absolute;inset:0;border-radius:16px;background:#FFE3B3;border:3px solid #E8A84C;
+  }
+  .hand{
+    position:absolute;left:-24px;top:-9px;width:42px;height:42px;border-radius:50%;
+    background:#FFE3B3;border:3px solid #E8A84C;
+  }
+  .string{position:absolute;height:5px;border-radius:3px;right:30px;width:250px;z-index:2}
+  .string-red{background:var(--coral);top:88px}
+  .string-blue{background:var(--sky);top:142px}
+  .string-label{position:absolute;right:0;font-size:12px;font-weight:900}
+  .btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .big-btn{
+    border:none;border-radius:999px;padding:12px 26px;font-size:18px;font-weight:900;color:#fff;
+    box-shadow:0 5px 0 rgba(0,0,0,.18);transition:transform .1s;
+  }
+  .big-btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+  .btn-red{background:var(--coral)} .btn-blue{background:var(--sky)} .btn-teal{background:var(--teal)}
+  .btn-sun{background:var(--sun);color:#5b4300} .btn-ghost{background:#fff;color:var(--ink);border:2px solid #E7DCC0;box-shadow:none}
+  .model-msg{
+    margin:14px auto 4px;max-width:30em;background:#fff;border:2px dashed #F2C14E;border-radius:14px;
+    padding:10px 16px;font-weight:700;min-height:56px;
+  }
+  .steps{counter-reset:step;list-style:none;padding:0;margin:0}
+  .steps li{
+    position:relative;padding:10px 52px 10px 14px;background:#FAFAF7;border:2px solid #EFE7D2;
+    border-radius:14px;margin-bottom:10px;font-weight:600;
+  }
+  .steps li::before{
+    counter-increment:step;content:counter(step,decimal);
+    position:absolute;right:12px;top:50%;transform:translateY(-50%);
+    width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;
+    display:grid;place-items:center;font-weight:900;font-size:16px;
+  }
+
+  /* ---------- اسکلت ---------- */
+  .skel-layout{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start}
+  @media(max-width:680px){.skel-layout{grid-template-columns:1fr}}
+  .skel-fig{
+    background:linear-gradient(180deg,#F3FBFF,#FFF9E8);border:2px solid #DCEBF7;border-radius:20px;
+    padding:14px;text-align:center;
+  }
+  .hotspot{cursor:pointer}
+  .hotspot circle.core{fill:var(--coral);stroke:#fff;stroke-width:3;transition:r .15s}
+  .hotspot:hover circle.core,.hotspot.active circle.core{fill:var(--sun)}
+  .hotspot text{font-family:inherit;font-weight:900;fill:#fff;font-size:13px;pointer-events:none}
+  .bone-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:center}
+  .bone-btn{
+    border:2px solid #E7DCC0;background:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px;
+  }
+  .bone-btn.active{background:var(--sun);border-color:var(--sun);color:#4d3800}
+  .bone-info{
+    background:var(--sun-soft);border:2px solid #F2C14E;border-radius:16px;padding:16px 18px;min-height:110px;
+  }
+  .bone-info h3{margin:0 0 4px;font-size:20px;font-weight:900}
+  .bone-info p{margin:0}
+  .jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+  @media(max-width:620px){.jobs{grid-template-columns:1fr}}
+  .job{
+    border-radius:18px;padding:16px;text-align:center;border:2px solid;font-weight:700;
+  }
+  .job .ic{font-size:34px;display:block;margin-bottom:4px}
+  .job b{display:block;font-size:18px;margin-bottom:2px}
+  .job p{margin:0;font-size:15px;color:var(--muted);font-weight:400}
+
+  /* ---------- فلش‌کارت ---------- */
+  .flash-progress{font-weight:900;text-align:center;margin-bottom:12px;font-size:17px}
+  .flash-progress .bar{height:14px;background:#EFE7D2;border-radius:99px;overflow:hidden;margin-top:6px}
+  .flash-progress .bar i{display:block;height:100%;background:var(--green);width:0;transition:width .4s;border-radius:99px}
+  .flash-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:620px){.flash-grid{grid-template-columns:1fr}}
+  .flash{perspective:900px}
+  .flash-inner{
+    position:relative;height:190px;transition:transform .55s;transform-style:preserve-3d;cursor:pointer;
+  }
+  .flash.flipped .flash-inner{transform:rotateY(180deg)}
+  .flash-face{
+    position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    border-radius:20px;padding:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;box-shadow:var(--shadow);border:2px solid;
+  }
+  .flash-front{background:#fff;border-color:#BFE8E7}
+  .flash-back{background:var(--teal);border-color:var(--teal-dark);color:#fff;transform:rotateY(180deg)}
+  .flash-face .q-label{font-size:13px;font-weight:900;opacity:.75;margin-bottom:6px}
+  .flash-face .q-text{font-size:19px;font-weight:800;line-height:1.7}
+  .flash-face .a-text{font-size:18px;font-weight:700;line-height:1.8}
+  .flash .know-btn{
+    margin-top:10px;width:100%;border:none;border-radius:14px;padding:10px;font-size:16px;font-weight:900;
+    background:#EFE7D2;color:var(--ink);
+  }
+  .flash.known .know-btn{background:var(--green);color:#fff}
+  .flash.known .flash-front{border-color:#8FE3B6}
+
+  /* ---------- آزمون ---------- */
+  .quiz-score{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+    background:#fff;border:2px solid #F6ECD4;border-radius:16px;padding:12px 18px;margin-bottom:16px;
+    font-weight:900;box-shadow:var(--shadow);
+  }
+  .quiz-score .stars{font-size:20px;letter-spacing:2px}
+  .q-card{background:#fff;border:2px solid #F6ECD4;border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
+  .q-card h3{margin:0 0 12px;font-size:19px;font-weight:900;line-height:1.7}
+  .q-num{display:inline-block;background:var(--violet);color:#fff;border-radius:10px;padding:0 10px;font-size:15px;margin-left:8px}
+  .opt{
+    display:block;width:100%;text-align:right;background:#FAFAF7;border:2px solid #E7DCC0;border-radius:14px;
+    padding:12px 16px;margin-bottom:10px;font-size:17px;font-weight:700;color:var(--ink);
+  }
+  .opt:active{transform:scale(.99)}
+  .opt.correct{background:var(--green-soft);border-color:var(--green)}
+  .opt.wrong{background:#FFE9E6;border-color:var(--coral)}
+  .opt:disabled{opacity:.85;cursor:default}
+  .explain{
+    display:none;border-radius:14px;padding:12px 16px;font-weight:600;margin-top:4px;
+  }
+  .explain.show{display:block}
+  .explain.ok{background:var(--green-soft);border:2px solid #8FE3B6}
+  .explain.no{background:#FFE9E6;border:2px solid #FFB4A8}
+  .quiz-final{
+    display:none;text-align:center;background:linear-gradient(160deg,#FFB703,#FF9E03);color:#4d3800;
+    border-radius:var(--radius);padding:26px 20px;box-shadow:var(--shadow);
+  }
+  .quiz-final.show{display:block}
+  .quiz-final .big{font-size:30px;font-weight:900;margin:0 0 6px}
+  .quiz-final p{margin:0 0 14px;font-weight:700}
+
+  footer{
+    margin-top:44px;text-align:center;color:var(--muted);font-size:14px;
+    border-top:2px dashed #EFE0BC;padding-top:18px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="بخش‌های درس">
+  <div class="topnav-inner">
+    <a href="#muscles">💪 ماهیچه‌ها</a>
+    <a href="#handmodel">✋ مدل دست</a>
+    <a href="#skeleton">🦴 اسکلت</a>
+    <a href="#joint">🔗 مفصل و غضروف</a>
+    <a href="#flashcards">🃏 فلش‌کارت</a>
+    <a href="#quiz">🏆 آزمون</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <span class="tag">علوم پنجم دبستان • درس ۵</span>
+    <h1>حرکت بدن 🚶‍♂️</h1>
+    <p>سلام دانشمند کوچولو! 👋 در این درس با هم کشف می‌کنیم که بدن ما چطور حرکت می‌کند: ماهیچه‌ها، استخوان‌ها، اسکلت و مفصل‌ها. آماده‌ای؟ بزن بریم!</p>
+    <span class="bones" aria-hidden="true">🦴</span>
+  </header>
+
+  <div class="howto" aria-label="راهنمای استفاده">
+    <span>👆 روی شکل‌ها بزن و کشف کن</span>
+    <span>🃏 فلش‌کارت‌ها را برگردان</span>
+    <span>🏆 آخر کار آزمون بده</span>
+  </div>
+
+  <!-- ============ ۱) ماهیچه‌ها ============ -->
+  <section id="muscles">
+    <div class="sec-head">
+      <span class="sec-num" style="background:var(--coral)">۱</span>
+      <h2>ماهیچه‌ها؛ موتور حرکت بدن 💪</h2>
+    </div>
+    <p class="sec-sub">وقتی دستت را خم می‌کنی یا می‌دوی، ماهیچه‌هایت کار می‌کنند. ماهیچه‌ها با کوتاه و بلند شدن، استخوان‌ها را حرکت می‌دهند.</p>
+
+    <div class="grid2">
+      <div class="card" style="border-color:#FFD9D2">
+        <span class="chip" style="background:#FFE9E6;color:var(--coral-dark)">ماهیچه‌های ارادی ✅</span>
+        <h3>هر وقت بخواهیم، حرکت می‌کنند!</h3>
+        <p>این ماهیچه‌ها به فرمان خودمان کار می‌کنند؛ یعنی وقتی تصمیم می‌گیریم، حرکت می‌کنند.</p>
+        <ul class="examples">
+          <li>🦵 ماهیچه‌های دست و پا<small>راه رفتن، دویدن، گرفتن مداد و توپ بازی</small></li>
+          <li>😊 ماهیچه‌های صورت<small>خندیدن، حرف زدن و پلک زدن</small></li>
+        </ul>
+      </div>
+      <div class="card" style="border-color:#C9DBFF">
+        <span class="chip" style="background:var(--sky-soft);color:#1D5FD1">ماهیچه‌های غیرارادی 🔄</span>
+        <h3>خودشان کار می‌کنند، حتی وقتی خوابیم!</h3>
+        <p>این ماهیچه‌ها بدون این‌که ما به آن‌ها فرمان بدهیم، همیشه مشغول کارند.</p>
+        <ul class="examples">
+          <li>❤️ ماهیچه‌ی قلب<small>شب و روز می‌تپد و خون را در بدن می‌گرداند</small></li>
+          <li>🍲 ماهیچه‌های معده<small>غذا را هضم می‌کنند، بدون فرمان ما</small></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tip tip-sun">
+      <h3>🥛 نکته‌ی سلامتی کتاب</h3>
+      <p>برای این‌که ماهیچه‌های قوی و سالمی داشته باشیم، باید غذاهای مفید مثل <b>شیر، گوشت و تخم‌مرغ</b> بخوریم و <b>ورزش</b> کنیم. 🏃‍♀️</p>
+    </div>
+  </section>
+
+  <!-- ============ ۲) مدل حرکت دست ============ -->
+  <section id="handmodel">
+    <div class="sec-head">
+      <span class="sec-num" style="background:var(--sky)">۲</span>
+      <h2>مدل حرکت دست با مقوا و نخ ✋</h2>
+    </div>
+    <p class="sec-sub">در کتاب، با مقوا و دو نخ رنگی یک مدل از دست می‌سازیم تا ببینیم ماهیچه‌ها چطور دست را خم و راست می‌کنند. دکمه‌ها را بزن و امتحان کن!</p>
+
+    <div class="card">
+      <div class="stage" aria-label="مدل تعاملی حرکت دست">
+        <div class="arm-box">
+          <span class="string string-red"></span>
+          <span class="string string-blue"></span>
+          <span class="string-label" style="top:64px;color:var(--coral-dark)">نخ قرمز</span>
+          <span class="string-label" style="top:150px;color:#1D5FD1">نخ آبی</span>
+          <div class="upper-arm"></div>
+          <div class="elbow">مفصل</div>
+          <div class="forearm-wrap" id="forearm">
+            <div class="forearm"></div>
+            <div class="hand"></div>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="big-btn btn-red" id="btnBend" type="button">🔴 کشیدن نخ قرمز</button>
+        <button class="big-btn btn-blue" id="btnStraight" type="button">🔵 کشیدن نخ آبی</button>
+      </div>
+      <p class="model-msg" id="modelMsg">👆 یکی از نخ‌ها را بکش تا ببینی دست چه می‌شود!</p>
+    </div>
+
+    <div class="card">
+      <h3>🧪 فعالیت کتاب: مدل دست را خودت بساز!</h3>
+      <ol class="steps">
+        <li>دو تکه مقوا را مثل بازو و ساعد دست، با یک پیچ و مهره (یا پونز) به هم وصل کن؛ این‌جا محل مفصل است.</li>
+        <li>یک نخ قرمز را از روی مقواها رد کن و دو سرش را گره بزن.</li>
+        <li>یک نخ آبی را از زیر مقواها رد کن و دو سرش را گره بزن.</li>
+        <li>حالا نخ قرمز را بکش؛ می‌بینی که مدل دست <b>خم</b> می‌شود.</li>
+        <li>نخ آبی را بکش؛ مدل دست دوباره <b>راست</b> می‌شود.</li>
+      </ol>
+      <p style="margin-top:10px">💡 <b>نتیجه:</b> ماهیچه‌های بدن ما هم مثل همین نخ‌ها کار می‌کنند؛ یک ماهیچه دست را خم می‌کند و ماهیچه‌ی دیگر آن را راست می‌کند.</p>
+    </div>
+  </section>
+
+  <!-- ============ ۳) اسکلت ============ -->
+  <section id="skeleton">
+    <div class="sec-head">
+      <span class="sec-num" style="background:var(--sun);color:#5b4300">۳</span>
+      <h2>اسکلت بدن 🦴</h2>
+    </div>
+    <p class="sec-sub">به مجموع همه‌ی استخوان‌های بدن، <b>اسکلت</b> می‌گویند. روی نقطه‌های قرمز شکل بزن یا دکمه‌ها را لمس کن تا هر بخش را بشناسی!</p>
+
+    <div class="skel-layout">
+      <div class="skel-fig">
+        <svg viewBox="0 0 200 340" width="230" role="img" aria-label="شکل اسکلت بدن انسان">
+          <!-- جمجمه -->
+          <circle cx="100" cy="38" r="26" fill="#FFF3D6" stroke="#22304A" stroke-width="3"/>
+          <rect x="88" y="56" width="24" height="12" rx="5" fill="#FFF3D6" stroke="#22304A" stroke-width="3"/>
+          <circle cx="91" cy="36" r="4" fill="#22304A"/><circle cx="109" cy="36" r="4" fill="#22304A"/>
+          <!-- ستون مهره -->
+          <line x1="100" y1="68" x2="100" y2="168" stroke="#22304A" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 7"/>
+          <!-- قفسه سینه -->
+          <path d="M72 84 Q100 74 128 84 M68 102 Q100 92 132 102 M70 120 Q100 110 130 120 M76 136 Q100 128 124 136" fill="none" stroke="#22304A" stroke-width="4" stroke-linecap="round"/>
+          <!-- دست‌ها -->
+          <line x1="72" y1="86" x2="38" y2="130" stroke="#22304A" stroke-width="6" stroke-linecap="round"/>
+          <line x1="38" y1="130" x2="30" y2="178" stroke="#22304A" stroke-width="6" stroke-linecap="round"/>
+          <line x1="128" y1="86" x2="162" y2="130" stroke="#22304A" stroke-width="6" stroke-linecap="round"/>
+          <line x1="162" y1="130" x2="170" y2="178" stroke="#22304A" stroke-width="6" stroke-linecap="round"/>
+          <!-- لگن -->
+          <path d="M76 172 Q100 184 124 172" fill="none" stroke="#22304A" stroke-width="6" stroke-linecap="round"/>
+          <!-- پاها -->
+          <line x1="86" y1="180" x2="80" y2="238" stroke="#22304A" stroke-width="7" stroke-linecap="round"/>
+          <line x1="80" y1="238" x2="78" y2="298" stroke="#22304A" stroke-width="7" stroke-linecap="round"/>
+          <line x1="114" y1="180" x2="120" y2="238" stroke="#22304A" stroke-width="7" stroke-linecap="round"/>
+          <line x1="120" y1="238" x2="122" y2="298" stroke="#22304A" stroke-width="7" stroke-linecap="round"/>
+          <line x1="78" y1="302" x2="66" y2="302" stroke="#22304A" stroke-width="6" stroke-linecap="round"/>
+          <line x1="122" y1="302" x2="134" y2="302" stroke="#22304A" stroke-width="6" stroke-linecap="round"/>
+          <!-- نقاط لمسی -->
+          <g class="hotspot" data-bone="skull" tabindex="0" role="button" aria-label="جمجمه">
+            <circle class="core" cx="126" cy="24" r="13"/><text x="126" y="29" text-anchor="middle">۱</text>
+          </g>
+          <g class="hotspot" data-bone="spine" tabindex="0" role="button" aria-label="ستون مهره">
+            <circle class="core" cx="126" cy="150" r="13"/><text x="126" y="155" text-anchor="middle">۲</text>
+          </g>
+          <g class="hotspot" data-bone="ribs" tabindex="0" role="button" aria-label="قفسه سینه">
+            <circle class="core" cx="52" cy="104" r="13"/><text x="52" y="109" text-anchor="middle">۳</text>
+          </g>
+          <g class="hotspot" data-bone="arm" tabindex="0" role="button" aria-label="استخوان‌های دست">
+            <circle class="core" cx="168" cy="160" r="13"/><text x="168" y="165" text-anchor="middle">۴</text>
+          </g>
+          <g class="hotspot" data-bone="leg" tabindex="0" role="button" aria-label="استخوان‌های پا">
+            <circle class="core" cx="146" cy="262" r="13"/><text x="146" y="267" text-anchor="middle">۵</text>
+          </g>
+        </svg>
+        <div class="bone-btns" id="boneBtns">
+          <button class="bone-btn" data-bone="skull" type="button">۱. جمجمه</button>
+          <button class="bone-btn" data-bone="spine" type="button">۲. ستون مهره</button>
+          <button class="bone-btn" data-bone="ribs" type="button">۳. قفسه‌ی سینه</button>
+          <button class="bone-btn" data-bone="arm" type="button">۴. استخوان‌های دست</button>
+          <button class="bone-btn" data-bone="leg" type="button">۵. استخوان‌های پا</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="bone-info" id="boneInfo" aria-live="polite">
+          <h3>👆 یک بخش را انتخاب کن!</h3>
+          <p>روی نقطه‌های قرمز شکل یا دکمه‌های زیر آن بزن تا درباره‌ی هر قسمت از اسکلت یاد بگیری.</p>
+        </div>
+
+        <h3 style="margin:20px 0 4px;font-size:20px;font-weight:900">اسکلت چه کارهایی می‌کند؟ 🤔</h3>
+        <div class="jobs">
+          <div class="job" style="background:var(--sky-soft);border-color:#A9C8FF">
+            <span class="ic">🧍</span><b>شکل بدن</b>
+            <p>اسکلت، شکل بدن همه‌ی انسان‌ها را می‌سازد.</p>
+          </div>
+          <div class="job" style="background:var(--green-soft);border-color:#8FE3B6">
+            <span class="ic">🏗️</span><b>تکیه‌گاه و حرکت</b>
+            <p>ماهیچه‌ها به اسکلت تکیه می‌کنند و با کمک آن بدن حرکت می‌کند.</p>
+          </div>
+          <div class="job" style="background:var(--pink-soft);border-color:#FFB9D2">
+            <span class="ic">🛡️</span><b>محافظت</b>
+            <p>از بخش‌های مهم بدن مثل مغز، قلب و شش‌ها محافظت می‌کند.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ۴) مفصل و غضروف ============ -->
+  <section id="joint">
+    <div class="sec-head">
+      <span class="sec-num" style="background:var(--violet)">۴</span>
+      <h2>مفصل و غضروف 🔗</h2>
+    </div>
+    <p class="sec-sub">استخوان‌ها جدا از هم نیستند؛ کنار هم قرار گرفته‌اند تا بدن بتواند خم و راست شود.</p>
+
+    <div class="grid2">
+      <div class="card" style="border-color:#D9CFF7">
+        <h3>🔗 استخوان‌ها چطور به هم وصل‌اند؟</h3>
+        <p>استخوان‌ها با <b>رشته‌هایی محکم</b> به یکدیگر وصل شده‌اند.</p>
+        <p>به جایی که دو استخوان به هم وصل می‌شوند، <b>مفصل</b> می‌گویند؛ مثل مفصل آرنج، زانو و انگشت‌ها. به کمک مفصل‌هاست که می‌توانیم دست و پایمان را خم و راست کنیم. 🙆‍♂️</p>
+      </div>
+      <div class="card" style="border-color:#BFE8E7">
+        <h3>🫧 غضروف چیست؟</h3>
+        <p>در مفصل، بین دو استخوان <b>غضروف</b> قرار دارد.</p>
+        <p>غضروف نرم است و نمی‌گذارد استخوان‌ها روی هم ساییده شوند؛ پس حرکت استخوان‌ها در مفصل، نرم و آسان می‌شود. روی نوک بینی و لاله‌ی گوشت را لمس کن؛ آن‌ها هم غضروف‌اند! 👃👂</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🧪 آزمایش کتاب: مدل انگشت بساز!</h3>
+      <ol class="steps">
+        <li>دو چوب بستنی را کنار هم بگذار؛ این‌ها مدل دو استخوان انگشت تو هستند.</li>
+        <li>با نخ کاموا، دو چوب را محکم به هم ببند؛ نخ کاموا مثل همان رشته‌های محکمی است که استخوان‌ها را به هم وصل می‌کند.</li>
+        <li>حالا چوب‌ها را خم و راست کن؛ جایی که دو چوب به هم وصل‌اند، مثل یک مفصل کار می‌کند!</li>
+      </ol>
+    </div>
+
+    <div class="tip tip-sky">
+      <h3>🧠 ستون مهره و نخاع</h3>
+      <p>ستون مهره از مهره‌هایی ساخته شده که روی هم قرار گرفته‌اند. درون ستون مهره، <b>نخاع</b> قرار دارد. نخاع مثل یک راه ارتباطی مهم است و ستون مهره از آن محافظت می‌کند.</p>
+    </div>
+    <div class="tip tip-green">
+      <h3>🧠 مغز؛ فرمانده‌ی بدن</h3>
+      <p>فرمان کارهای ارادی بدن از <b>مغز</b> صادر می‌شود و جمجمه از مغز محافظت می‌کند. وقتی تصمیم می‌گیری دستت را تکان بدهی، مغزت فرمان می‌دهد!</p>
+    </div>
+  </section>
+
+  <!-- ============ ۵) فلش‌کارت ============ -->
+  <section id="flashcards">
+    <div class="sec-head">
+      <span class="sec-num" style="background:var(--pink)">۵</span>
+      <h2>فلش‌کارت‌های یادگیری 🃏</h2>
+    </div>
+    <p class="sec-sub">روی هر کارت بزن تا جوابش را ببینی. اگر جواب را بلد بودی، دکمه‌ی «بلدم! ✅» را بزن.</p>
+
+    <div class="flash-progress">
+      <span id="flashCount">۰ کارت از ۱۰ کارت را بلدی</span>
+      <div class="bar"><i id="flashBar"></i></div>
+    </div>
+
+    <div class="flash-grid" id="flashGrid"></div>
+    <div style="text-align:center;margin-top:16px">
+      <button class="big-btn btn-ghost" id="flashReset" type="button">🔄 از اول تمرین کن</button>
+    </div>
+  </section>
+
+  <!-- ============ ۶) آزمون ============ -->
+  <section id="quiz">
+    <div class="sec-head">
+      <span class="sec-num" style="background:var(--green)">۶</span>
+      <h2>آزمون درس حرکت بدن 🏆</h2>
+    </div>
+    <p class="sec-sub">به سؤال‌ها جواب بده؛ بعد از هر جواب، درست یا غلط بودنش را همان‌جا می‌بینی!</p>
+
+    <div class="quiz-score">
+      <span id="scoreText">نمره: ۰ از ۸</span>
+      <span class="stars" id="scoreStars" aria-label="ستاره‌های نمره">☆☆☆☆</span>
+      <span id="answeredText">پاسخ داده: ۰ از ۸</span>
+    </div>
+
+    <div id="quizBox"></div>
+
+    <div class="quiz-final" id="quizFinal">
+      <p class="big" id="finalTitle">آفرین! 🎉</p>
+      <p id="finalText"></p>
+      <button class="big-btn btn-teal" id="quizRestart" type="button">🔄 دوباره آزمون بده</button>
+    </div>
+  </section>
+
+  <footer>
+    📚 درس ۵ علوم پنجم دبستان — «حرکت بدن» • صفحه‌های ۳۵ تا ۴۱ کتاب درسی<br />
+    ساخته شده برای یادگیری بهتر دانش‌آموزان پایه‌ی پنجم 🌟
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var FA = ["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
+  function faNum(n){ return String(n).replace(/\d/g, function(d){ return FA[+d]; }); }
+
+  /* ---------- مدل دست ---------- */
+  var forearm = document.getElementById("forearm");
+  var modelMsg = document.getElementById("modelMsg");
+  document.getElementById("btnBend").addEventListener("click", function(){
+    forearm.style.transform = "rotate(58deg)";
+    modelMsg.innerHTML = "🔴 نخ قرمز را کشیدی؛ مدل دست <b>خم شد</b>! در بدن ما هم یک ماهیچه، دست را خم می‌کند.";
+  });
+  document.getElementById("btnStraight").addEventListener("click", function(){
+    forearm.style.transform = "rotate(0deg)";
+    modelMsg.innerHTML = "🔵 نخ آبی را کشیدی؛ مدل دست <b>راست شد</b>! ماهیچه‌ی دیگری در بدن، دست را راست می‌کند.";
+  });
+
+  /* ---------- اسکلت ---------- */
+  var boneData = {
+    skull: { t:"🧠 جمجمه", d:"جمجمه، استخوان سر است و از مغز ما — فرمانده‌ی بدن — محافظت می‌کند." },
+    spine: { t:"🦴 ستون مهره", d:"ستون مهره در پشت بدن قرار دارد و از مهره‌هایی ساخته شده که روی هم چیده شده‌اند. نخاع درون ستون مهره قرار دارد و ستون مهره از آن محافظت می‌کند." },
+    ribs:  { t:"🫁 قفسه‌ی سینه", d:"قفسه‌ی سینه از دنده‌ها ساخته شده و مثل یک قفس محکم، از قلب و شش‌های ما محافظت می‌کند." },
+    arm:   { t:"💪 استخوان‌های دست", d:"در دست ما چند استخوان وجود دارد که با مفصل به هم وصل‌اند؛ برای همین می‌توانیم دستمان را از آرنج و مچ خم و راست کنیم." },
+    leg:   { t:"🦵 استخوان‌های پا", d:"استخوان‌های پا بلند و محکم‌اند؛ بدن روی آن‌ها می‌ایستد و با کمک ماهیچه‌ها و مفصل زانو، راه می‌رویم و می‌دویم." }
+  };
+  var boneInfo = document.getElementById("boneInfo");
+  function selectBone(key){
+    var item = boneData[key]; if(!item) return;
+    boneInfo.innerHTML = "<h3>"+item.t+"</h3><p>"+item.d+"</p>";
+    document.querySelectorAll(".bone-btn").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-bone")===key);
+    });
+    document.querySelectorAll(".hotspot").forEach(function(h){
+      h.classList.toggle("active", h.getAttribute("data-bone")===key);
+    });
+  }
+  document.querySelectorAll("[data-bone]").forEach(function(el){
+    el.addEventListener("click", function(){ selectBone(el.getAttribute("data-bone")); });
+    el.addEventListener("keydown", function(e){
+      if(e.key==="Enter" || e.key===" "){ e.preventDefault(); selectBone(el.getAttribute("data-bone")); }
+    });
+  });
+
+  /* ---------- فلش‌کارت‌ها ---------- */
+  var cards = [
+    { q:"به مجموع همه‌ی استخوان‌های بدن چه می‌گویند؟", a:"اسکلت" },
+    { q:"استخوان‌ها چگونه به هم وصل شده‌اند؟", a:"با رشته‌هایی محکم" },
+    { q:"به جایی که دو استخوان به هم وصل می‌شوند، چه می‌گویند؟", a:"مفصل" },
+    { q:"غضروف در کجا قرار دارد؟", a:"در مفصل، بین دو استخوان" },
+    { q:"کدام اندام را فرمانده‌ی بدن می‌شناسیم؟", a:"مغز" },
+    { q:"مسئول کارهای ارادی بدن کجاست؟", a:"مغز؛ فرمان کارهای ارادی از مغز صادر می‌شود." },
+    { q:"دو ماهیچه‌ی غیرارادی بدن را نام ببر.", a:"ماهیچه‌ی قلب و ماهیچه‌های معده" },
+    { q:"چه غذاهایی ماهیچه‌ها را قوی می‌کنند؟", a:"شیر، گوشت و تخم‌مرغ (و ورزش کردن هم ماهیچه‌ها را قوی می‌کند)" },
+    { q:"نخاع در کجا قرار دارد؟", a:"درون ستون مهره" },
+    { q:"قفسه‌ی سینه از چه اندام‌هایی محافظت می‌کند؟", a:"از قلب و شش‌ها" }
+  ];
+  var known = {};
+  var grid = document.getElementById("flashGrid");
+  function renderFlashCount(){
+    var n = Object.keys(known).filter(function(k){ return known[k]; }).length;
+    document.getElementById("flashCount").textContent = faNum(n) + " کارت از " + faNum(cards.length) + " کارت را بلدی";
+    document.getElementById("flashBar").style.width = (n/cards.length*100) + "%";
+  }
+  cards.forEach(function(c, i){
+    var wrap = document.createElement("div");
+    wrap.className = "flash"; wrap.id = "flash-"+i;
+    wrap.innerHTML =
+      '<div class="flash-inner" role="button" tabindex="0" aria-label="فلش‌کارت: '+c.q+'">' +
+        '<div class="flash-face flash-front"><span class="q-label">❓ سؤال '+faNum(i+1)+'</span><span class="q-text">'+c.q+'</span><span style="margin-top:8px;font-size:13px;color:var(--muted)">برای دیدن جواب، روی کارت بزن 👆</span></div>' +
+        '<div class="flash-face flash-back"><span class="q-label">✅ جواب</span><span class="a-text">'+c.a+'</span></div>' +
+      '</div>' +
+      '<button class="know-btn" type="button">بلدم! ✅</button>';
+    var inner = wrap.querySelector(".flash-inner");
+    function flip(){ wrap.classList.toggle("flipped"); }
+    inner.addEventListener("click", flip);
+    inner.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); flip(); } });
+    wrap.querySelector(".know-btn").addEventListener("click", function(){
+      known[i] = !known[i];
+      wrap.classList.toggle("known", known[i]);
+      this.textContent = known[i] ? "بلدم! ✅ آفرین" : "بلدم! ✅";
+      renderFlashCount();
+    });
+    grid.appendChild(wrap);
+  });
+  document.getElementById("flashReset").addEventListener("click", function(){
+    known = {};
+    document.querySelectorAll(".flash").forEach(function(f){
+      f.classList.remove("flipped","known");
+      f.querySelector(".know-btn").textContent = "بلدم! ✅";
+    });
+    renderFlashCount();
+  });
+  renderFlashCount();
+
+  /* ---------- آزمون ---------- */
+  var quiz = [
+    { q:"استخوان‌ها چگونه به هم وصل شده‌اند؟",
+      opts:["با رشته‌هایی محکم","با چسب","با عضله‌های قلب","به هم وصل نیستند"], correct:0,
+      why:"در کتاب آمده است که استخوان‌ها با رشته‌هایی محکم به یکدیگر وصل شده‌اند." },
+    { q:"غضروف در چه قسمتی قرار دارد؟",
+      opts:["داخل قلب","در مفصل، بین دو استخوان","زیر پوست","داخل معده"], correct:1,
+      why:"غضروف در مفصل و بین دو استخوان قرار دارد تا حرکت آن‌ها نرم و آسان شود." },
+    { q:"چه چیزی شکل بدن همه‌ی انسان‌ها را می‌سازد؟",
+      opts:["ماهیچه‌ها","پوست","اسکلت","خون"], correct:2,
+      why:"اسکلت — یعنی مجموع استخوان‌های بدن — شکل بدن ما را می‌سازد." },
+    { q:"کدام یک ماهیچه‌ی غیرارادی است؟",
+      opts:["ماهیچه‌ی دست","ماهیچه‌ی پا","ماهیچه‌ی صورت","ماهیچه‌ی قلب"], correct:3,
+      why:"قلب بدون فرمان ما، شب و روز می‌تپد؛ پس ماهیچه‌ی قلب غیرارادی است. ماهیچه‌های معده هم غیرارادی‌اند." },
+    { q:"فرمان کارهای ارادی بدن از کجا صادر می‌شود؟",
+      opts:["از مغز","از قلب","از معده","از استخوان‌ها"], correct:0,
+      why:"مغز فرمانده‌ی بدن است و فرمان کارهای ارادی، مثل تکان دادن دست، از مغز صادر می‌شود." },
+    { q:"در مدل دست با مقوا و نخ، کشیدن نخ قرمز چه اتفاقی می‌افتد؟",
+      opts:["دست راست می‌شود","مدل دست خم می‌شود","دست می‌چرخد","هیچ اتفاقی نمی‌افتد"], correct:1,
+      why:"در فعالیت کتاب، با کشیدن نخ قرمز مدل دست خم می‌شود و با کشیدن نخ آبی، راست می‌شود." },
+    { q:"برای قوی شدن ماهیچه‌ها، خوردن کدام غذاها مفید است؟",
+      opts:["فقط شیرینی و شکلات","شیر، گوشت و تخم‌مرغ","فقط نوشابه","هیچ غذایی لازم نیست"], correct:1,
+      why:"کتاب می‌گوید شیر، گوشت و تخم‌مرغ برای ماهیچه‌ها مفیدند و ورزش هم آن‌ها را قوی می‌کند." },
+    { q:"نخاع در کجا قرار دارد؟",
+      opts:["داخل جمجمه","داخل قلب","درون ستون مهره","داخل استخوان پا"], correct:2,
+      why:"نخاع درون ستون مهره قرار دارد و ستون مهره از آن محافظت می‌کند." }
+  ];
+  var quizBox = document.getElementById("quizBox");
+  var answered = {}, score = 0;
+
+  function renderScore(){
+    var done = Object.keys(answered).length;
+    document.getElementById("scoreText").textContent = "نمره: " + faNum(score) + " از " + faNum(quiz.length);
+    document.getElementById("answeredText").textContent = "پاسخ داده: " + faNum(done) + " از " + faNum(quiz.length);
+    var filled = Math.round(score / quiz.length * 4);
+    document.getElementById("scoreStars").textContent = "★★★★".slice(0,filled) + "☆☆☆☆".slice(0,4-filled);
+    if(done === quiz.length){
+      var fin = document.getElementById("quizFinal");
+      fin.classList.add("show");
+      var title, text;
+      if(score === quiz.length){ title = "فوق‌العاده! 🌟🏆"; text = "همه‌ی سؤال‌ها را درست جواب دادی؛ درس حرکت بدن را کامل یاد گرفتی!"; }
+      else if(score >= 5){ title = "آفرین! 🎉"; text = "نمره‌ات " + faNum(score) + " از " + faNum(quiz.length) + " شد. خیلی خوب پیش رفتی؛ سؤال‌هایی را که اشتباه جواب دادی یک بار دیگر بخوان."; }
+      else { title = "خوب تلاش کردی! 🌱"; text = "نمره‌ات " + faNum(score) + " از " + faNum(quiz.length) + " شد. برگرد و بخش‌های درس و فلش‌کارت‌ها را یک بار دیگر تمرین کن، بعد دوباره آزمون بده."; }
+      document.getElementById("finalTitle").textContent = title;
+      document.getElementById("finalText").textContent = text;
+      fin.scrollIntoView({ behavior:"smooth", block:"center" });
+    }
+  }
+
+  function buildQuiz(){
+    quizBox.innerHTML = "";
+    answered = {}; score = 0;
+    document.getElementById("quizFinal").classList.remove("show");
+    quiz.forEach(function(item, qi){
+      var card = document.createElement("div");
+      card.className = "q-card";
+      var h = document.createElement("h3");
+      h.innerHTML = '<span class="q-num">سؤال '+faNum(qi+1)+'</span>' + item.q;
+      card.appendChild(h);
+      item.opts.forEach(function(opt, oi){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt"; b.textContent = opt;
+        b.addEventListener("click", function(){
+          if(answered[qi] !== undefined) return;
+          answered[qi] = oi;
+          var isOk = oi === item.correct;
+          if(isOk) score++;
+          card.querySelectorAll(".opt").forEach(function(o, oj){
+            o.disabled = true;
+            if(oj === item.correct) o.classList.add("correct");
+            else if(oj === oi) o.classList.add("wrong");
+          });
+          var ex = card.querySelector(".explain");
+          ex.className = "explain show " + (isOk ? "ok" : "no");
+          ex.innerHTML = (isOk ? "✅ آفرین، درست جواب دادی! " : "❌ نشد! جواب درست: «" + item.opts[item.correct] + "». ") + item.why;
+          renderScore();
+        });
+        card.appendChild(b);
+      });
+      var ex = document.createElement("div");
+      ex.className = "explain";
+      card.appendChild(ex);
+      quizBox.appendChild(card);
+    });
+    renderScore();
+  }
+  document.getElementById("quizRestart").addEventListener("click", function(){
+    buildQuiz();
+    document.getElementById("quiz").scrollIntoView({ behavior:"smooth" });
+  });
+  buildQuiz();
+})();
+</script>
+</body>
+</html>
